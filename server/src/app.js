@@ -1,22 +1,26 @@
 const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
+const env = require('./config/env');
+const apiRoutes = require('./routes');
+const notFound = require('./middleware/notFound');
+const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 
-app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
-  credentials: true
-}));
+app.use(
+  cors({
+    origin: env.clientUrl,
+    credentials: true,
+  })
+);
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use(morgan('dev'));
 
-app.get('/api/health', (req, res) => {
-  res.status(200).json({
-    status: 'ok',
-    service: 'marketpulse-api',
-    timestamp: new Date().toISOString()
-  });
-});
+app.use('/api', apiRoutes);
+
+app.use(notFound);
+app.use(errorHandler);
 
 module.exports = app;
