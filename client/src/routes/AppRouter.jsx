@@ -11,6 +11,13 @@ import { ContactsPage } from '../pages/ContactsPage';
 import { ContactDetailPage } from '../pages/ContactDetailPage';
 import { LeadsPage } from '../pages/LeadsPage';
 import { LeadDetailPage } from '../pages/LeadDetailPage';
+import { ActivityPage } from '../pages/ActivityPage';
+import { DemoLayout } from '../demo-website/DemoLayout';
+import { DemoHomePage } from '../demo-website/pages/DemoHomePage';
+import { DemoProductPage } from '../demo-website/pages/DemoProductPage';
+import { DemoPricingPage } from '../demo-website/pages/DemoPricingPage';
+import { DemoAboutPage } from '../demo-website/pages/DemoAboutPage';
+import { DemoContactPage } from '../demo-website/pages/DemoContactPage';
 import { ModulePlaceholderPage } from '../pages/ModulePlaceholderPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 
@@ -18,6 +25,14 @@ export function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/demo" element={<DemoLayout />}>
+          <Route index element={<DemoHomePage />} />
+          <Route path="product" element={<DemoProductPage />} />
+          <Route path="pricing" element={<DemoPricingPage />} />
+          <Route path="about" element={<DemoAboutPage />} />
+          <Route path="contact" element={<DemoContactPage />} />
+        </Route>
+
         <Route element={<PublicOnlyRoute />}>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
@@ -33,16 +48,7 @@ export function AppRouter() {
           <Route path="/contacts/:id" element={<ContactDetailPage />} />
           <Route path="/leads" element={<LeadsPage />} />
           <Route path="/leads/:id" element={<LeadDetailPage />} />
-          <Route
-            path="/activity"
-            element={
-              <ModulePlaceholderPage
-                title="Website Activity"
-                subtitle="Tracked visitor sessions and engagement events"
-                stepHint="Step 09"
-              />
-            }
-          />
+          <Route path="/activity" element={<ActivityPage />} />
           <Route
             path="/campaigns"
             element={

@@ -18,6 +18,7 @@ export function CompanyDetailPage() {
   const canArchive = user && (user.role === 'Admin' || user.role === 'Sales Manager');
 
   const [company, setCompany] = useState(null);
+  const [activities, setActivities] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -38,7 +39,10 @@ export function CompanyDetailPage() {
 
   useEffect(() => {
     fetchCompany();
-  }, [fetchCompany]);
+    apiRequest(`/activities?companyId=${id}&limit=10`)
+      .then((res) => setActivities(res.data?.activities || []))
+      .catch(() => setActivities([]));
+  }, [fetchCompany, id]);
 
   const handleUpdate = async (payload) => {
     const res = await apiRequest(`/companies/${id}`, {
@@ -136,6 +140,28 @@ export function CompanyDetailPage() {
           <div><strong>Created:</strong> {company.createdAt ? new Date(company.createdAt).toLocaleDateString() : '—'}</div>
         </div>
       )}
+
+      <div className="card" style={{ marginTop: '1.5rem' }}>
+        <h2 style={{ fontSize: '1.125rem', marginBottom: '0.75rem' }}>Recent Website Activity</h2>
+        {activities.length === 0 ? (
+          <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>
+            No tracked website activity for this company yet.
+          </p>
+        ) : (
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            {activities.map((act) => (
+              <li key={act._id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.5rem 0', borderBottom: '1px solid var(--color-border)' }}>
+                <span>
+                  <Badge label={act.eventType} /> <span style={{ marginLeft: '0.5rem' }}>{act.page}</span>
+                </span>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--color-text-muted)' }}>
+                  {new Date(act.occurredAt).toLocaleString()}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </div>
   );
 }

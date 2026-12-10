@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { to: '/tasks', label: 'Tasks' },
   { to: '/analytics', label: 'Analytics' },
   { to: '/settings', label: 'Settings' },
+  { to: '/demo', label: 'Demo ERP Site' },
 ];
 
 export function Sidebar({ isOpen, onClose }) {
