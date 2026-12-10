@@ -5,6 +5,8 @@ import { PublicOnlyRoute } from '../components/auth/PublicOnlyRoute';
 import { DashboardPage } from '../pages/DashboardPage';
 import { LoginPage } from '../pages/LoginPage';
 import { RegisterPage } from '../pages/RegisterPage';
+import { CompaniesPage } from '../pages/CompaniesPage';
+import { CompanyDetailPage } from '../pages/CompanyDetailPage';
 import { ModulePlaceholderPage } from '../pages/ModulePlaceholderPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 
@@ -21,16 +23,8 @@ export function AppRouter() {
           <Route element={<PageLayout />}>
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<DashboardPage />} />
-          <Route
-            path="/companies"
-            element={
-              <ModulePlaceholderPage
-                title="Companies"
-                subtitle="Target accounts, search, filters, and intent scores"
-                stepHint="Step 07"
-              />
-            }
-          />
+          <Route path="/companies" element={<CompaniesPage />} />
+          <Route path="/companies/:id" element={<CompanyDetailPage />} />
           <Route
             path="/contacts"
             element={
