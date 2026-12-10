@@ -1,6 +1,10 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { PageLayout } from '../layouts/PageLayout';
+import { ProtectedRoute } from '../components/auth/ProtectedRoute';
+import { PublicOnlyRoute } from '../components/auth/PublicOnlyRoute';
 import { DashboardPage } from '../pages/DashboardPage';
+import { LoginPage } from '../pages/LoginPage';
+import { RegisterPage } from '../pages/RegisterPage';
 import { ModulePlaceholderPage } from '../pages/ModulePlaceholderPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 
@@ -8,7 +12,13 @@ export function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<PageLayout />}>
+        <Route element={<PublicOnlyRoute />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+        </Route>
+
+        <Route element={<ProtectedRoute />}>
+          <Route element={<PageLayout />}>
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route
@@ -92,6 +102,7 @@ export function AppRouter() {
             }
           />
           <Route path="*" element={<NotFoundPage />} />
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>
