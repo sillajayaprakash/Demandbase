@@ -7,6 +7,10 @@ import { LoginPage } from '../pages/LoginPage';
 import { RegisterPage } from '../pages/RegisterPage';
 import { CompaniesPage } from '../pages/CompaniesPage';
 import { CompanyDetailPage } from '../pages/CompanyDetailPage';
+import { ContactsPage } from '../pages/ContactsPage';
+import { ContactDetailPage } from '../pages/ContactDetailPage';
+import { LeadsPage } from '../pages/LeadsPage';
+import { LeadDetailPage } from '../pages/LeadDetailPage';
 import { ModulePlaceholderPage } from '../pages/ModulePlaceholderPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 
@@ -25,26 +29,10 @@ export function AppRouter() {
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/companies" element={<CompaniesPage />} />
           <Route path="/companies/:id" element={<CompanyDetailPage />} />
-          <Route
-            path="/contacts"
-            element={
-              <ModulePlaceholderPage
-                title="Contacts"
-                subtitle="Decision-makers and stakeholders associated with target companies"
-                stepHint="Step 08"
-              />
-            }
-          />
-          <Route
-            path="/leads"
-            element={
-              <ModulePlaceholderPage
-                title="Leads"
-                subtitle="Sales pipeline, representative assignments, and follow-ups"
-                stepHint="Step 08"
-              />
-            }
-          />
+          <Route path="/contacts" element={<ContactsPage />} />
+          <Route path="/contacts/:id" element={<ContactDetailPage />} />
+          <Route path="/leads" element={<LeadsPage />} />
+          <Route path="/leads/:id" element={<LeadDetailPage />} />
           <Route
             path="/activity"
             element={
