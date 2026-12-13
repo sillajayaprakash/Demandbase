@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const { Activity, Company } = require('../models');
 const ApiError = require('../utils/ApiError');
+const { recalculateCompanyIntentScore } = require('./intentScoringService');
 
 const EVENT_TYPES = [
   'page_view',
@@ -98,6 +99,9 @@ async function trackActivity(payload) {
       metadata: sanitizeMetadata(metadata),
       occurredAt: parsedOccurredAt,
     });
+    if (validatedCompanyId) {
+      await recalculateCompanyIntentScore(validatedCompanyId);
+    }
     return { activity, duplicate: false };
   } catch (err) {
     if (err && err.code === 11000 && trimmedKey) {

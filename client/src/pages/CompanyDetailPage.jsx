@@ -19,6 +19,9 @@ export function CompanyDetailPage() {
 
   const [company, setCompany] = useState(null);
   const [activities, setActivities] = useState([]);
+  const [intentData, setIntentData] = useState(null);
+  const [intentLoading, setIntentLoading] = useState(true);
+  const [intentError, setIntentError] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -42,6 +45,13 @@ export function CompanyDetailPage() {
     apiRequest(`/activities?companyId=${id}&limit=10`)
       .then((res) => setActivities(res.data?.activities || []))
       .catch(() => setActivities([]));
+
+    setIntentLoading(true);
+    setIntentError('');
+    apiRequest(`/companies/${id}/intent`)
+      .then((res) => setIntentData(res.data?.intent || null))
+      .catch((err) => setIntentError(err.message || 'Failed to load intent breakdown.'))
+      .finally(() => setIntentLoading(false));
   }, [fetchCompany, id]);
 
   const handleUpdate = async (payload) => {
@@ -135,11 +145,70 @@ export function CompanyDetailPage() {
               : '—'}
           </div>
           <div><strong>Status:</strong> <Badge label={company.status} /></div>
-          <div><strong>Intent Score:</strong> {company.intentScore ?? 0} ({company.intentCategory || 'Low'})</div>
+          <div>
+            <strong>Intent Score:</strong>{' '}
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+              <span>{company.intentScore ?? 0} / 100</span>
+              <Badge
+                variant={
+                  company.intentCategory === 'High'
+                    ? 'success'
+                    : company.intentCategory === 'Medium'
+                    ? 'warning'
+                    : 'neutral'
+                }
+              >
+                {company.intentCategory || 'Low'}
+              </Badge>
+            </span>
+          </div>
           <div><strong>Assigned To:</strong> {company.assignedTo ? `${company.assignedTo.name} (${company.assignedTo.email})` : 'Unassigned'}</div>
           <div><strong>Created:</strong> {company.createdAt ? new Date(company.createdAt).toLocaleDateString() : '—'}</div>
         </div>
       )}
+
+      <div className="card" style={{ marginTop: '1.5rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+          <h2 style={{ fontSize: '1.125rem', margin: 0 }}>Intent Scoring Breakdown</h2>
+          {intentData && (
+            <span style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)' }}>
+              Total: {intentData.intentScore} / 100 ({intentData.eligibleActivityCount} eligible activities)
+            </span>
+          )}
+        </div>
+        {intentLoading ? (
+          <LoadingSpinner label="Loading intent breakdown..." />
+        ) : intentError ? (
+          <AlertMessage type="error" message={intentError} />
+        ) : !intentData || !intentData.breakdown?.length ? (
+          <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>
+            No intent scoring data available.
+          </p>
+        ) : (
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
+            <thead>
+              <tr style={{ borderBottom: '1px solid var(--color-border)', textAlign: 'left' }}>
+                <th style={{ padding: '0.5rem 0' }}>Activity</th>
+                <th style={{ padding: '0.5rem 0' }}>Weight</th>
+                <th style={{ padding: '0.5rem 0' }}>Count</th>
+                <th style={{ padding: '0.5rem 0', textAlign: 'right' }}>Points</th>
+              </tr>
+            </thead>
+            <tbody>
+              {intentData.breakdown.map((item) => (
+                <tr key={item.key} style={{ borderBottom: '1px solid var(--color-border)' }}>
+                  <td style={{ padding: '0.5rem 0' }}>{item.label}</td>
+                  <td style={{ padding: '0.5rem 0' }}>+{item.weight}</td>
+                  <td style={{ padding: '0.5rem 0' }}>{item.count}</td>
+                  <td style={{ padding: '0.5rem 0', textAlign: 'right', fontWeight: item.points > 0 ? 600 : 400 }}>
+                    {item.points}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
 
       <div className="card" style={{ marginTop: '1.5rem' }}>
         <h2 style={{ fontSize: '1.125rem', marginBottom: '0.75rem' }}>Recent Website Activity</h2>

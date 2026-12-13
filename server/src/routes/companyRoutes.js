@@ -7,6 +7,7 @@ const router = express.Router();
 router.use(authenticate);
 
 router.get('/', companyController.list);
+router.get('/:id/intent', companyController.getIntentBreakdown);
 router.get('/:id', companyController.getById);
 router.post(
   '/',

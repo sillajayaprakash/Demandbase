@@ -200,7 +200,20 @@ export function CompaniesPage() {
                     <Badge label={c.status} />
                   </td>
                   <td style={{ padding: '0.75rem' }}>
-                    {c.intentScore ?? 0} ({c.intentCategory || 'Low'})
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <strong>{c.intentScore ?? 0}</strong>
+                      <Badge
+                        variant={
+                          c.intentCategory === 'High'
+                            ? 'success'
+                            : c.intentCategory === 'Medium'
+                            ? 'warning'
+                            : 'neutral'
+                        }
+                      >
+                        {c.intentCategory || 'Low'}
+                      </Badge>
+                    </span>
                   </td>
                   <td style={{ padding: '0.75rem' }}>
                     {c.annualRevenue !== undefined && c.annualRevenue !== null

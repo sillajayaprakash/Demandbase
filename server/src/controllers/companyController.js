@@ -1,4 +1,5 @@
 const companyService = require('../services/companyService');
+const intentScoringService = require('../services/intentScoringService');
 const { sendSuccess } = require('../utils/response');
 
 async function list(req, res, next) {
@@ -46,9 +47,19 @@ async function archive(req, res, next) {
   }
 }
 
+async function getIntentBreakdown(req, res, next) {
+  try {
+    const intent = await intentScoringService.getCompanyIntentBreakdown(req.params.id, req.user);
+    return sendSuccess(res, 200, { intent }, 'Company intent score retrieved successfully');
+  } catch (err) {
+    return next(err);
+  }
+}
+
 module.exports = {
   list,
   getById,
+  getIntentBreakdown,
   create,
   update,
   archive,
