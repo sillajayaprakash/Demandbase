@@ -12,6 +12,8 @@ import { ContactDetailPage } from '../pages/ContactDetailPage';
 import { LeadsPage } from '../pages/LeadsPage';
 import { LeadDetailPage } from '../pages/LeadDetailPage';
 import { ActivityPage } from '../pages/ActivityPage';
+import { CampaignsPage } from '../pages/CampaignsPage';
+import { CampaignDetailPage } from '../pages/CampaignDetailPage';
 import { DemoLayout } from '../demo-website/DemoLayout';
 import { DemoHomePage } from '../demo-website/pages/DemoHomePage';
 import { DemoProductPage } from '../demo-website/pages/DemoProductPage';
@@ -49,16 +51,8 @@ export function AppRouter() {
           <Route path="/leads" element={<LeadsPage />} />
           <Route path="/leads/:id" element={<LeadDetailPage />} />
           <Route path="/activity" element={<ActivityPage />} />
-          <Route
-            path="/campaigns"
-            element={
-              <ModulePlaceholderPage
-                title="Campaigns"
-                subtitle="Account-based marketing campaigns and target account selection"
-                stepHint="Step 11"
-              />
-            }
-          />
+          <Route path="/campaigns" element={<CampaignsPage />} />
+          <Route path="/campaigns/:id" element={<CampaignDetailPage />} />
           <Route
             path="/tasks"
             element={
