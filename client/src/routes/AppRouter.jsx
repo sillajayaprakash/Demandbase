@@ -55,16 +55,7 @@ export function AppRouter() {
           <Route path="/campaigns" element={<CampaignsPage />} />
           <Route path="/campaigns/:id" element={<CampaignDetailPage />} />
           <Route path="/tasks" element={<TasksPage />} />
-          <Route
-            path="/analytics"
-            element={
-              <ModulePlaceholderPage
-                title="Analytics"
-                subtitle="Database-driven sales and marketing performance metrics"
-                stepHint="Step 13"
-              />
-            }
-          />
+          <Route path="/analytics" element={<DashboardPage />} />
           <Route
             path="/settings"
             element={
