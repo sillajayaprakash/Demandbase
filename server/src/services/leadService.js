@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const { Lead, Company, Contact, User } = require('../models');
 const ApiError = require('../utils/ApiError');
+const { createNotification } = require('./notificationService');
 
 const LEAD_STATUSES = [
   'New',
@@ -246,6 +247,16 @@ async function createLead(payload, currentUser) {
   });
 
   const lead = await Lead.create(data);
+  if (data.assignedTo) {
+    await createNotification({
+      recipientId: data.assignedTo,
+      type: 'lead_assigned',
+      title: 'New Lead Assigned',
+      message: `A new lead (${data.status || 'New'}) has been assigned to you.`,
+      relatedEntityType: 'Lead',
+      relatedEntityId: lead._id,
+    }).catch(() => {});
+  }
   return Lead.findById(lead._id)
     .populate('companyId', 'name industry location')
     .populate('contactId', 'firstName lastName email designation')

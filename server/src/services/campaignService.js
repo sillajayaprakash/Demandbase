@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const { Campaign, CampaignAccount, Company, Contact, Lead, Activity } = require('../models');
 const ApiError = require('../utils/ApiError');
+const { createNotification } = require('./notificationService');
 
 const CAMPAIGN_STATUSES = ['Draft', 'Active', 'Completed'];
 const ALLOWED_SORT_FIELDS = ['createdAt', 'updatedAt', 'startDate', 'endDate', 'name', 'status'];
@@ -331,6 +332,16 @@ async function addCompaniesToCampaign(campaignId, companyIds, selectionSource = 
     await CampaignAccount.insertMany(toInsert, { ordered: false }).catch((err) => {
       if (err && err.code !== 11000) throw err;
     });
+    if (campaign.createdBy) {
+      await createNotification({
+        recipientId: campaign.createdBy,
+        type: 'campaign_target_reached',
+        title: 'Campaign Targets Updated',
+        message: `${toInsert.length} new target account(s) added to "${campaign.name}".`,
+        relatedEntityType: 'Campaign',
+        relatedEntityId: campaign._id,
+      }).catch(() => {});
+    }
   }
 
   const accounts = await CampaignAccount.find({ campaignId }).populate(

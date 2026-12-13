@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const { Activity, Company } = require('../models');
 const ApiError = require('../utils/ApiError');
+const { createNotification } = require('./notificationService');
 
 const SCORING_RULES = {
   demo_page_view: {
@@ -165,6 +166,17 @@ async function recalculateCompanyIntentScore(companyId) {
       },
       { new: true }
     );
+
+    if (scoring.intentScore >= 70 && updatedCompany?.assignedTo) {
+      await createNotification({
+        recipientId: updatedCompany.assignedTo,
+        type: 'high_intent_company',
+        title: 'High-Intent Company',
+        message: `${updatedCompany.name} reached a High intent score of ${scoring.intentScore}.`,
+        relatedEntityType: 'Company',
+        relatedEntityId: updatedCompany._id,
+      }).catch(() => {});
+    }
 
     return {
       company: updatedCompany,

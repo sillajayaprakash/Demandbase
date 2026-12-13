@@ -14,6 +14,7 @@ import { LeadDetailPage } from '../pages/LeadDetailPage';
 import { ActivityPage } from '../pages/ActivityPage';
 import { CampaignsPage } from '../pages/CampaignsPage';
 import { CampaignDetailPage } from '../pages/CampaignDetailPage';
+import { TasksPage } from '../pages/TasksPage';
 import { DemoLayout } from '../demo-website/DemoLayout';
 import { DemoHomePage } from '../demo-website/pages/DemoHomePage';
 import { DemoProductPage } from '../demo-website/pages/DemoProductPage';
@@ -53,16 +54,7 @@ export function AppRouter() {
           <Route path="/activity" element={<ActivityPage />} />
           <Route path="/campaigns" element={<CampaignsPage />} />
           <Route path="/campaigns/:id" element={<CampaignDetailPage />} />
-          <Route
-            path="/tasks"
-            element={
-              <ModulePlaceholderPage
-                title="Tasks"
-                subtitle="Sales follow-up tasks and due-date tracking"
-                stepHint="Step 12"
-              />
-            }
-          />
+          <Route path="/tasks" element={<TasksPage />} />
           <Route
             path="/analytics"
             element={

@@ -6,6 +6,8 @@ const contactRoutes = require('./contactRoutes');
 const leadRoutes = require('./leadRoutes');
 const activityRoutes = require('./activityRoutes');
 const campaignRoutes = require('./campaignRoutes');
+const taskRoutes = require('./taskRoutes');
+const notificationRoutes = require('./notificationRoutes');
 
 const router = express.Router();
 
@@ -16,5 +18,7 @@ router.use('/contacts', contactRoutes);
 router.use('/leads', leadRoutes);
 router.use('/activities', activityRoutes);
 router.use('/campaigns', campaignRoutes);
+router.use('/tasks', taskRoutes);
+router.use('/notifications', notificationRoutes);
 
 module.exports = router;
